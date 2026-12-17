@@ -46,5 +46,5 @@ class Rig(TweakChainRig, old_simple_tentacle):
 def create_sample(obj):
     bones = orig_create_sample(obj)
     pbone = obj.pose.bones[bones['Bone']]
-    pbone.rigify_type = 'game.simple_tentacle'
+    pbone.rigify_type = 'game.limbs.simple_tentacle'
     return bones

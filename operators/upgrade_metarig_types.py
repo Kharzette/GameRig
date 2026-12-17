@@ -30,11 +30,12 @@ class POSE_OT_gamerig_upgrade_gamerig_types(bpy.types.Operator):
 
     def execute(self, context):
         for obj in bpy.data.objects:
-            if type(obj.data) == bpy.types.Armature:
-                for bone in obj.pose.bones:
-                    rig_type = bone.rigify_type
-                    if rig_type in outdated_types.keys():
-                        bone.rigify_type = outdated_types[rig_type]
+            if obj.type != 'ARMATURE':
+                continue
+            for bone in obj.pose.bones:
+                rig_type = bone.rigify_type
+                if rig_type in outdated_types:
+                    bone.rigify_type = outdated_types[rig_type]
         return {'FINISHED'}
 
 

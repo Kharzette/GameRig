@@ -11,13 +11,10 @@ from rigify.rig_lists import rigs
 
 
 class Generator_gamerig(Generator):
-    
-    # Removing this for now as it creates an error if the metarig is called 'Armature'
-    # def __init__(self, context, metarig):
-    #     super().__init__(context, metarig)
-    #     if not metarig.data.rigify_rig_basename:
-    #         metarig.data.rigify_rig_basename = "Armature"
 
+    # The _Generator__* methods below override Rigify-private Generator
+    # methods (name-mangled). They are intentional, but fragile: a Rigify
+    # update that renames or changes these methods breaks GameRig silently.
     # Added this just to make game.raw_copy work, which is identical to raw_copy
     def _Generator__rename_org_bones(self, obj):
         # Make a list of the original bones, so we can keep track of them.
@@ -112,6 +109,11 @@ class GAMERIG_OT_generate(bpy.types.Operator):
 
     def execute(self, context):
 
+        obj = context.object
+        if obj is None or obj.type != 'ARMATURE':
+            self.report({'ERROR'}, 'GameRig Generate needs an active armature metarig')
+            return {'CANCELLED'}
+
         self.make_game_ready(context)
 
         try:
@@ -151,7 +153,6 @@ classes = [
 def register():
     from bpy.utils import register_class
     for c in classes:
-        print("registering", c)
         register_class(c)
 
 def unregister():

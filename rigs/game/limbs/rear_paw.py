@@ -11,5 +11,5 @@ class Rig(paw, old_rear_paw):
 def create_sample(obj):
     bones = orig_create_sample(obj)
     pbone = obj.pose.bones[bones['thigh.L']]
-    pbone.rigify_type = 'game.rear_paw'
+    pbone.rigify_type = 'game.limbs.rear_paw'
     return bones

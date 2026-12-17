@@ -4,7 +4,6 @@ from rigify.rigs.basic.super_copy import Rig as super_copy
 from rigify.rigs.basic.super_copy import create_sample as orig_create_sample
 from rigify.utils.naming import strip_org, make_deformer_name
 from ....utils.bones import BoneUtilityMixin
-from ....utils.space_switch import gameRig_switch_parents
 
 class Rig(BoneUtilityMixin, super_copy):
     """ A "copy" rig.  All it does is duplicate the original bone and
@@ -90,17 +89,6 @@ class Rig(BoneUtilityMixin, super_copy):
 
         r = layout.row()
         r.prop(params, "enable_scale")
-        # WIP of a new space switch system test, ignore it
-        # col = layout.column()
-        # for parent in params.switch_parents:
-        #     col.label(text=parent.name)
-
-
-    @classmethod
-    def get_space_switch_children(self):
-        """ Return list of names of bones for space switching
-        """
-        return ["bone"]
 
 
 def create_sample(obj):

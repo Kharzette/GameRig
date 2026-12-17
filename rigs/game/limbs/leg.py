@@ -12,4 +12,4 @@ def create_sample(obj):
     bones = orig_create_sample(obj)
 
     pbone = obj.pose.bones[bones['thigh.L']]
-    pbone.rigify_type = 'game.leg'
+    pbone.rigify_type = 'game.limbs.leg'
